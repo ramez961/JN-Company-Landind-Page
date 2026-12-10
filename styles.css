@@ -51,8 +51,9 @@ button, input, select, textarea { font: inherit; }
 .brand { display: inline-block; justify-self: start; }
 .brand img { width: auto; height: 48px; }
 .header-row nav { display: flex; gap: clamp(10px, 2vw, 29px); align-items: center; font-size: .9rem; }
-.header-row nav a:not(.button), .footer-row a { transition: color .2s; }
-.header-row nav a:not(.button):hover, .footer-row a:hover { color: var(--gold-light); }
+.header-row nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.header-row nav a, .footer-row a { transition: color .2s; }
+.header-row nav a:hover, .footer-row a:hover { color: var(--gold-light); }
 .header-cta { justify-self: end; }
 .button { min-height: 50px; display: inline-flex; align-items: center; justify-content: center; padding: 0 21px; border: 1px solid transparent; border-radius: 6px; box-shadow: 0 2px 0 #050403; font-weight: 700; font-size: .9rem; white-space: nowrap; cursor: pointer; transition: color .2s, background .2s, border-color .2s, box-shadow .15s, transform .15s; }
 .button:active { box-shadow: none; transform: translateY(2px); }
@@ -149,7 +150,6 @@ h2 span { color: var(--gold); }
   .header-row { min-height: 0; grid-template-columns: 1fr auto; gap: 10px; padding-block: 12px; }
   .header-row .brand img { height: 36px; }
   .header-row nav { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; justify-content: center; column-gap: clamp(8px, 3vw, 24px); row-gap: 6px; font-size: .78rem; }
-  .header-row nav .button { padding-inline: 8px; font-size: inherit; }
   .header-cta { padding-inline: 12px; font-size: .76rem; }
   .hero-inner { min-height: 640px; justify-content: flex-end; padding-block: 155px 89px; }
   .hero-media { inset: 0 0 auto; width: 100%; height: 73%; }
