@@ -1,6 +1,21 @@
 const form = document.querySelector('#enquiry');
 const status = document.querySelector('#form-status');
 const emailLink = document.querySelector('.email-link');
+const pageNotice = document.querySelector('.page-notice');
+let noticeTimer;
+
+document.querySelectorAll('[data-pending-page]').forEach((link) => {
+  const showNotice = (event) => {
+    event.preventDefault();
+    pageNotice.textContent = `${link.textContent.trim()} page coming soon.`;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => { pageNotice.textContent = ''; }, 6000);
+  };
+  link.addEventListener('click', showNotice);
+  link.addEventListener('auxclick', (event) => {
+    if (event.button === 1) showNotice(event);
+  });
+});
 
 form.hidden = false;
 

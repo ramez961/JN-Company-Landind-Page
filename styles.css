@@ -50,9 +50,9 @@ button, input, select, textarea { font: inherit; }
 .header-row { min-height: 86px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
 .brand { display: inline-block; justify-self: start; }
 .brand img { width: auto; height: 48px; }
-.header-row nav { display: flex; gap: clamp(24px, 4vw, 54px); align-items: center; font-size: .9rem; }
-.header-row nav a, .footer-row a { transition: color .2s; }
-.header-row nav a:hover, .footer-row a:hover { color: var(--gold-light); }
+.header-row nav { display: flex; gap: clamp(10px, 2vw, 29px); align-items: center; font-size: .9rem; }
+.header-row nav a:not(.button), .footer-row a { transition: color .2s; }
+.header-row nav a:not(.button):hover, .footer-row a:hover { color: var(--gold-light); }
 .header-cta { justify-self: end; }
 .button { min-height: 50px; display: inline-flex; align-items: center; justify-content: center; padding: 0 21px; border: 1px solid transparent; border-radius: 6px; box-shadow: 0 2px 0 #050403; font-weight: 700; font-size: .9rem; white-space: nowrap; cursor: pointer; transition: color .2s, background .2s, border-color .2s, box-shadow .15s, transform .15s; }
 .button:active { box-shadow: none; transform: translateY(2px); }
@@ -87,13 +87,15 @@ h2 { margin-top: 16px; font-size: clamp(3.7rem, 6.7vw, 7rem); line-height: .96; 
 h2 span { color: var(--gold); }
 .section-heading > p, .approach-layout > div > p:last-child, .contact > div > p:nth-of-type(2) { color: var(--muted); max-width: 410px; }
 .service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
-.service { display: flex; flex-direction: column; min-width: 0; background: var(--panel); border: 1px solid var(--rule); transition: border-color .2s; }
+.service { position: relative; display: flex; flex-direction: column; min-width: 0; background: var(--panel); border: 1px solid var(--rule); transition: border-color .2s; }
 .service:hover, .service:focus-within { border-color: #88683d; }
 .service img { width: 100%; height: auto; aspect-ratio: 12/7; object-fit: cover; border-bottom: 1px solid var(--rule); }
 .service-copy { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(18px, 2.2vw, 31px); }
 .service h3 { font: 800 clamp(1.65rem, 2.5vw, 2.45rem)/1.07 var(--display); }
 .service p { margin: 12px 0 17px; color: var(--muted); font-size: .94rem; }
-.service .button { margin-top: auto; }
+.service-link::after { content: ""; position: absolute; inset: 0; }
+.service-link:hover, .service-link:focus-visible { color: var(--gold-light); }
+.service .button { position: relative; margin-top: auto; }
 
 .approach { border-block: 1px solid var(--rule); background: radial-gradient(ellipse at 4% 100%, #292015, transparent 55%), #11100e; }
 .approach-layout, .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 7vw, 100px); align-items: start; }
@@ -134,6 +136,8 @@ h2 span { color: var(--gold); }
 .footer-row > a:last-child { justify-self: end; }
 .footer-row .button:hover { color: var(--bg); }
 .footer-row .brand img { height: 39px; }
+.page-notice { position: fixed; z-index: 2; inset: auto var(--gutter) 24px auto; max-width: calc(100% - 2 * var(--gutter)); }
+.page-notice:not(:empty) { padding: 13px 17px; border: 1px solid #96723f; border-radius: 6px; background: var(--panel); box-shadow: 0 5px 18px #000; color: var(--gold-light); font-size: .9rem; }
 
 @media (max-width: 960px) {
   .hero-inner { min-height: 600px; }
@@ -142,9 +146,10 @@ h2 span { color: var(--gold); }
 }
 
 @media (max-width: 680px) {
-  .header-row { min-height: 71px; gap: 15px; }
+  .header-row { min-height: 0; grid-template-columns: 1fr auto; gap: 10px; padding-block: 12px; }
   .header-row .brand img { height: 36px; }
-  .header-row nav { gap: 15px; font-size: .82rem; }
+  .header-row nav { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; justify-content: center; column-gap: clamp(8px, 3vw, 24px); row-gap: 6px; font-size: .78rem; }
+  .header-row nav .button { padding-inline: 8px; font-size: inherit; }
   .header-cta { padding-inline: 12px; font-size: .76rem; }
   .hero-inner { min-height: 640px; justify-content: flex-end; padding-block: 155px 89px; }
   .hero-media { inset: 0 0 auto; width: 100%; height: 73%; }
@@ -165,8 +170,6 @@ h2 span { color: var(--gold); }
 }
 
 @media (max-width: 359px) {
-  .header-row { gap: 10px; }
-  .header-row nav { gap: 10px; }
   .form-row { grid-template-columns: 1fr; }
   .footer-row { grid-template-columns: auto 1fr auto; gap: 10px; }
   .footer-row .button { padding-inline: 9px; }
