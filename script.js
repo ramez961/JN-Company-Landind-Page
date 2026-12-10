@@ -1,7 +1,69 @@
+const root = document.documentElement;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---- Scroll reveals: content fades and rises in as it enters the screen ----
+const REVEAL_TARGETS = [
+  '.hero-copy > *', '.hero-footer',
+  '.section-heading > *', '.service', '.approach-layout > div', '.steps li', '.contact > div', '#enquiry',
+  '.page-hero .shell > *', '.detail-layout > *', '.check-list li', '.cta-band .shell > *',
+  '.related > .eyebrow', '.related > h2', '.related-grid a', '.card',
+].join(',');
+const revealEls = reduceMotion || !('IntersectionObserver' in window) ? [] : [...document.querySelectorAll(REVEAL_TARGETS)];
+revealEls.forEach((el) => el.classList.add('reveal')); // hidden behind the loader, so nothing flickers
+
+let revealsStarted = false;
+const startReveals = () => {
+  if (revealsStarted || !revealEls.length) return;
+  revealsStarted = true;
+
+  // Elements that appear together come in one after another.
+  const reveal = (el, i) => {
+    const delay = Math.min(i, 5) * 90;
+    el.style.setProperty('--reveal-delay', `${delay}ms`);
+    el.classList.add('is-visible');
+    // Afterwards, hand the element back to its normal hover transitions.
+    setTimeout(() => {
+      el.classList.remove('reveal', 'is-visible');
+      el.style.removeProperty('--reveal-delay');
+    }, delay + 900);
+  };
+
+  // Everything already on screen when the page opens comes in straight away...
+  const onScreen = (el) => { const r = el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; };
+  const [visibleNow, later] = [revealEls.filter(onScreen), revealEls.filter((el) => !onScreen(el))];
+  visibleNow.forEach(reveal);
+
+  // ...the rest as it scrolls into view.
+  const observer = new IntersectionObserver((entries) => {
+    entries.filter((entry) => entry.isIntersecting).forEach((entry, i) => {
+      observer.unobserve(entry.target);
+      reveal(entry.target, i);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  later.forEach((el) => observer.observe(el));
+};
+
+const pageReady = () => {
+  root.classList.add('is-ready'); // starts the hero photo entrance
+  startReveals();
+};
+
+// ---- Header gets a soft shadow once the page scrolls ----
+const header = document.querySelector('.site-header');
+if (header) {
+  const updateHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', updateHeader, { passive: true });
+  updateHeader();
+}
+
 const loader = document.querySelector('.loader');
+if (!loader) pageReady();
 
 if (loader) {
-  const hideLoader = () => loader.classList.add('is-hidden');
+  const hideLoader = () => {
+    loader.classList.add('is-hidden');
+    pageReady();
+  };
 
   // Keep it brief: hide once the page's fonts are ready, and never later than 0.4s.
   // Images keep loading in the background. (The <head> has a backup in case this script fails.)
